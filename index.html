@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #f7f1e3 0%, #e0c097 40%, #f6d365 100%);
+        }
+        .bg-decor {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.5;
+            z-index: 0;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+        .bg-decor1 {
+            width: 320px;
+            height: 320px;
+            left: -80px;
+            top: -80px;
+            background: #f6d365;
+        }
+        .bg-decor2 {
+            width: 220px;
+            height: 220px;
+            right: -60px;
+            top: 40px;
+            background: #e0c097;
+        }
+        .bg-decor3 {
+            width: 180px;
+            height: 180px;
+            left: 40px;
+            bottom: -60px;
+            background: #f7f1e3;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(40px) scale(1.08); }
+        }
+        .envelope {
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(160, 120, 80, 0.18), 0 2px 8px rgba(160, 120, 80, 0.10);
+            border-radius: 20px;
+            transition: transform 0.2s;
+            background: transparent;
+        }
+        .envelope:hover {
+            transform: scale(1.04) translateY(-4px);
+            box-shadow: 0 16px 40px rgba(160, 120, 80, 0.22), 0 4px 12px rgba(160, 120, 80, 0.14);
+        }
+        .flap {
+            transition: transform 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+            transform-origin: bottom center;
+        }
+        .open .flap {
+            transform: rotateX(120deg);
+        }
+        .paper {
+            position: absolute;
+            left: 50%;
+            top: 60px;
+            transform: translate(-50%, 40px) scaleY(0);
+            width: 400px;
+            height: 300px;
+            padding: 18px 22px;
+            overflow-y: auto;
+            background: #fffbe6;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(160, 120, 80, 0.12);
+            border: 2px solid #e0c097;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            color: #333;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-align: left;
+            transition: transform 0.7s cubic-bezier(.68,-0.55,.27,1.55), opacity 0.5s;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .open .paper {
+            transform: translate(-50%, -60px) scaleY(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .envelope-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 1;
+            transition: opacity 0.5s;
+            font-size: 1.2em;
+            color: #333;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .open .envelope-text {
+            opacity: 0;
+        }
+        .welcome-initial {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.3em;
+            color: #333;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-align: center;
+            opacity: 1;
+            transition: opacity 0.5s;
+            z-index: 3;
+        }
+        .open .welcome-initial {
+            opacity: 0;
+        }
+        @media (max-width: 500px) {
+            body {
+                height: 100dvh;
+                padding: 0;
+                flex-direction: column;
+            }
+            .envelope {
+                width: 95vw;
+                height: 60vw;
+                min-width: 180px;
+                min-height: 120px;
+                max-width: 350px;
+                max-height: 220px;
+            }
+            .paper {
+                width: 90vw;
+                height: auto;
+                min-width: 150px;
+                min-height: 80px;
+                max-width: 320px;
+                padding: 12px 8px;
+                font-size: 0.95em;
+            }
+            .bg-decor1, .bg-decor2, .bg-decor3 {
+                display: none;
+            }
+            .envelope-text, .welcome-initial {
+                font-size: 1em;
+                padding: 0 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decor bg-decor1"></div>
+    <div class="bg-decor bg-decor2"></div>
+    <div class="bg-decor bg-decor3"></div>
+    <div class="envelope" id="envelope">
+        <div class="envelope-text">Klik</div>
+        <svg width="300" height="200" viewBox="0 0 300 200">
+            <!-- Flap -->
+            <polygon class="flap" points="0,0 150,100 300,0" fill="#e0c097" />
+            <!-- Body -->
+            <rect x="0" y="0" width="300" height="200" rx="20" fill="#fff" stroke="#e0c097" stroke-width="4" />
+            <!-- Inner shadow -->
+            <polygon points="0,0 150,100 300,0 300,200 0,200" fill="#f7f1e3" />
+        </svg>
+        <div class="paper">
+            
+            hai arra, pertama aku ngeliat kamu kayanya
+             ada yang spesial dari kamu tapi aku gatau kenapa 
+             ngeliat kamu kaya beda aja dari yang lain,
+             and kamu juga makin hari makin gemmeshh in yang bikin aku makin suka sama kamu,
+            aku suka cara kamu yang apa adanya, aku suka cara kamu yang perhatian, aku suka cara kamu yang lucu, pokoknya aku suka semuanya deh tentang kamu.
+            pokoknya aku harap kita bisa terus bareng-bareng yaa, dan semoga kamu juga ngerasa hal yang sama kaya aku.
+            jadi aku cuman pengen bilang do you want to be my girlfriend?.
+            sisah nya bales di wa yaa :)
+        </div>
+    </div>
+    <script>
+        document.getElementById('envelope').addEventListener('click', function() {
+            this.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
